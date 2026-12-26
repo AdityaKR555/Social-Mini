@@ -6,7 +6,11 @@ import authRoutes from './routes/auth.js';
 import postRoutes from './routes/posts.js';
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL }));
+
+const clientUrl = process.env.CLIENT_URL?.replace(/["'\s]/g, '').replace(/\/+$/, '');
+console.log('Allowed origin:', clientUrl);
+app.use(cors({ origin: clientUrl }));
+
 app.use(express.json({ limit: '2mb' })); // bigger limit because images are sent as text
 
 app.use('/api/auth', authRoutes);
