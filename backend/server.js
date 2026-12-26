@@ -7,9 +7,9 @@ import postRoutes from './routes/posts.js';
 
 const app = express();
 
-const clientUrl = process.env.CLIENT_URL?.replace(/["'\s]/g, '').replace(/\/+$/, '');
-console.log('Allowed origin:', clientUrl);
-app.use(cors({ origin: clientUrl }));
+app.use(cors({
+  origin: ['https://socialmini-eta.vercel.app', 'http://localhost:5173'],
+}));
 
 app.use(express.json({ limit: '2mb' })); // bigger limit because images are sent as text
 
