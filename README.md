@@ -1,6 +1,6 @@
 # Social Mini
 
-**Live link:** `add-your-vercel-link-here`
+**Live link:** `https://socialmini-eta.vercel.app/`
 
 A mini social post app, built as the **3W Full Stack Internship Assignment (Task 1)**.
 
